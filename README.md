@@ -10,7 +10,7 @@ Foldown is a free, open-source Windows Markdown editor for people who want a fas
 
 There is no required account, subscription, built-in telemetry, proprietary document format, or database lock-in. Open the same files in any other Markdown editor whenever you want.
 
- **Foldown 1.3.0 is the current production release.** Download the installer or standalone Windows executable from the [GitHub Releases page](https://github.com/TheZeekA/foldown/releases/latest).
+ **Foldown 1.4.0 is the current production release.** Download the installer or standalone Windows executable from the [GitHub Releases page](https://github.com/TheZeekA/foldown/releases/latest).
 
 ## Features
 
@@ -23,6 +23,7 @@ There is no required account, subscription, built-in telemetry, proprietary docu
 - **Editor productivity** with document outlines, selection-based AI proposals, and local version history
 - **Workspace Insights** with wiki links, backlinks, tags, and broken-link or missing-asset health checks
 - **Image assets** with drag-and-drop importing into the workspace `assets` folder and live Preview rendering
+- **PDF export** of the current document, rendered through the preview pipeline with no print dialog or external tools
 
 ## Screenshots
 
@@ -60,6 +61,7 @@ There is no required account, subscription, built-in telemetry, proprietary docu
 - **MD Guide** toolbar button opens a Markdown syntax cheat sheet in its own window, so it can stay open alongside the editor
 - Document outline navigation, selection-based AI actions, and local version history
 - Drag images into the editor to copy them into `assets/` and insert a Markdown image reference
+- **Export PDF** toolbar action writes the open document, including unsaved edits, straight to a PDF file
 
 ### Workspace management
 
@@ -74,6 +76,7 @@ There is no required account, subscription, built-in telemetry, proprietary docu
 - Full-text workspace search with highlighted snippets
 - Window size, position, theme, font, and recent-workspace history persist between sessions
 - Workspace Insights for wiki links/backlinks, YAML frontmatter tags, and workspace health findings
+- Opening a `.md` file from Windows Explorer starts a single-file session showing only that file, leaving workspaces untouched
 
 ### Document conversion
 
@@ -377,7 +380,7 @@ foldown/
 
 ## Status
 
- Foldown 1.3.0 is the current production release. Interactive Mode supports local and private-network OpenAI-compatible servers alongside direct integrations with ChatGPT, Claude, and Gemini. Retrieval (chunking, embedding, and reranking) always runs locally regardless of which chat provider is active. Updates are published through GitHub Releases.
+ Foldown 1.4.0 is the current production release. Interactive Mode supports local and private-network OpenAI-compatible servers alongside direct integrations with ChatGPT, Claude, and Gemini. Retrieval (chunking, embedding, and reranking) always runs locally regardless of which chat provider is active. Updates are published through GitHub Releases.
 
 ## License and assets
 
