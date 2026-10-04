@@ -8,6 +8,7 @@ mod knowledge;
 mod native;
 mod search;
 mod settings;
+mod window_state;
 mod workspace_authority;
 
 use tauri::{Emitter, Manager, WindowEvent};
@@ -33,6 +34,8 @@ pub fn run() {
                 let _ = app.emit(OPEN_FILE_REQUEST_EVENT, path_str);
             }
             if let Some(window) = app.get_webview_window("main") {
+                let _ = window.unminimize();
+                let _ = window.show();
                 let _ = window.set_focus();
             }
         }))
@@ -57,16 +60,30 @@ pub fn run() {
 
             if let Some(window) = app.get_webview_window("main") {
                 let store = app.state::<SettingsStore>();
+                let monitors: Vec<window_state::MonitorRect> = window
+                    .available_monitors()
+                    .unwrap_or_default()
+                    .iter()
+                    .map(|m| {
+                        let (pos, size) = (m.position(), m.size());
+                        (pos.x, pos.y, size.width, size.height)
+                    })
+                    .collect();
                 if let Ok(Some(state)) = store.get_window_state() {
-                    let _ =
-                        window.set_position(tauri::Position::Physical(tauri::PhysicalPosition {
-                            x: state.x,
-                            y: state.y,
+                    // Skip rects that are minimized placeholders or on an unplugged
+                    // monitor; the default size/position keeps the window reachable.
+                    if window_state::is_restorable(&state, &monitors) {
+                        let _ = window.set_position(tauri::Position::Physical(
+                            tauri::PhysicalPosition {
+                                x: state.x,
+                                y: state.y,
+                            },
+                        ));
+                        let _ = window.set_size(tauri::Size::Physical(tauri::PhysicalSize {
+                            width: state.width,
+                            height: state.height,
                         }));
-                    let _ = window.set_size(tauri::Size::Physical(tauri::PhysicalSize {
-                        width: state.width,
-                        height: state.height,
-                    }));
+                    }
                     if state.maximized {
                         let _ = window.maximize();
                     }
@@ -76,6 +93,11 @@ pub fn run() {
                 window.on_window_event(move |event| {
                     if let WindowEvent::CloseRequested { .. } = event {
                         if let Some(win) = handle.get_webview_window("main") {
+                            // Windows reports minimized windows at (-32000, -32000);
+                            // saving that would reopen the app off-screen.
+                            if win.is_minimized().unwrap_or(false) {
+                                return;
+                            }
                             let maximized = win.is_maximized().unwrap_or(false);
                             let position = win.outer_position().unwrap_or_default();
                             let size = win.outer_size().unwrap_or_default();
