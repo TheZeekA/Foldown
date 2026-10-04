@@ -10,7 +10,7 @@ Foldown is a free, open-source Windows Markdown editor for people who want a fas
 
 There is no required account, subscription, built-in telemetry, proprietary document format, or database lock-in. Open the same files in any other Markdown editor whenever you want.
 
- **Foldown 1.4.0 is the current production release.** Download the installer or standalone Windows executable from the [GitHub Releases page](https://github.com/TheZeekA/foldown/releases/latest).
+ **Foldown 1.4.1 is the current production release.** Download the installer or standalone Windows executable from the [GitHub Releases page](https://github.com/TheZeekA/foldown/releases/latest).
 
 ## Features
 
@@ -380,7 +380,7 @@ foldown/
 
 ## Status
 
- Foldown 1.4.0 is the current production release. Interactive Mode supports local and private-network OpenAI-compatible servers alongside direct integrations with ChatGPT, Claude, and Gemini. Retrieval (chunking, embedding, and reranking) always runs locally regardless of which chat provider is active. Updates are published through GitHub Releases.
+ Foldown 1.4.1 is the current production release. Interactive Mode supports local and private-network OpenAI-compatible servers alongside direct integrations with ChatGPT, Claude, and Gemini. Retrieval (chunking, embedding, and reranking) always runs locally regardless of which chat provider is active. Updates are published through GitHub Releases.
 
 ## License and assets
 

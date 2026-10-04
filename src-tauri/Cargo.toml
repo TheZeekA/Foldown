@@ -1,6 +1,6 @@
 [package]
 name = "foldown"
-version = "1.4.0"
+version = "1.4.1"
 description = "Foldown — a local-first Markdown editor for Windows"
 authors = ["Zeeka Limited"]
 edition = "2021"
