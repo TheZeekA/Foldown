@@ -39,3 +39,24 @@ src-tauri/tauri.release.conf.json
 *.njsproj
 *.sln
 *.sw?
+
+# Rust / build output
+target/
+tools/**/target/
+
+# Key material and secrets - never commit
+*.pk8
+*.p8
+*.jks
+*.keystore
+*.gpg
+*.asc
+id_rsa*
+id_ed25519*
+*.privkey
+*private-key*
+*signing-key*
+keygen-output*
+.tauri/
+.npmrc
+.opencode/
